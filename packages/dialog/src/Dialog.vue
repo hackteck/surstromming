@@ -158,7 +158,9 @@ const overlayClasses = computed(() => [$style.overlay, $style[`side-${props.side
   gap: design.spacing(4);
   width: 100%;
   max-width: design.spacing(120);
-  max-height: calc(100vh - #{design.spacing(8)});
+  // `dvh`: on a phone `100vh` is the screen without the browser's own bars, so a
+  // long dialog ran past what is visible and lost its title and its last rows.
+  max-height: calc(100dvh - #{design.spacing(8)});
   border: 1px solid design.color(border);
   border-radius: design.radius(lg);
   // `popover`, not `background`: in dark mode they differ (0.205 vs 0.145), and
